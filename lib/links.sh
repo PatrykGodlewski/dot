@@ -5,7 +5,8 @@
 #   home/.config/nvim/           -> ~/.config/nvim         (whole directory)
 #   home/.local/bin/foo          -> ~/.local/bin/foo
 #   home/.local/scripts/         -> ~/.local/scripts       (whole directory)
-LINK_CONTAINERS=(.config .local .local/share .local/bin)
+#   home/.hermes/config.yaml     -> ~/.hermes/config.yaml  (~/.hermes also holds live DBs and secrets)
+LINK_CONTAINERS=(.config .local .local/share .local/bin .hermes)
 
 # links_of <module>  -> lines "src<TAB>dst"
 links_of() {

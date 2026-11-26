@@ -267,6 +267,14 @@ test_adopt_deep_path_takes_link_unit() {
   assert_link "$HOME/.config/foo" "$R/modules/foo/home/.config/foo"
 }
 
+test_adopt_hermes_file_links_only_that_file() {
+  mkdir -p "$HOME/.hermes" && echo cfg >"$HOME/.hermes/config.yaml" && echo db >"$HOME/.hermes/state.db"
+  dotx adopt "$HOME/.hermes/config.yaml" hermes --yes; assert_ok
+  assert_link "$HOME/.hermes/config.yaml" "$R/modules/hermes/home/.hermes/config.yaml"
+  assert_eq db "$(cat "$HOME/.hermes/state.db")"
+  [[ -d $HOME/.hermes && ! -L $HOME/.hermes ]] || _fail "~/.hermes must stay a real directory"
+}
+
 test_adopt_refuses_bad_paths() {
   dotx adopt /etc/hostname foo --yes; assert_rc_fail "outside HOME"
   dotx adopt "$HOME/nope" foo --yes; assert_rc_fail "missing path"
